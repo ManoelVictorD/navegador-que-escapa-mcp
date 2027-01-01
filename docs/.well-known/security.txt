@@ -1,0 +1,5 @@
+Contact: https://github.com/ManoelVictorD/navegador-que-escapa-mcp/security/advisories/new
+Expires: 2027-06-19T00:00:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://manoelvictord.github.io/navegador-que-escapa-mcp/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/navegador-que-escapa-mcp/blob/main/SECURITY.md

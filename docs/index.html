@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>navegador-que-escapa-mcp: a ferramenta de navegador fica no sandbox?</title>
+<meta name="description" content="Verificador de ferramenta MCP de navegador compartilhado: lista de destinos permitidos, validação após redirecionamento, origem e token, e auditoria de capacidades que escapam do sandbox.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="navegador-que-escapa-mcp: a ferramenta de navegador fica no sandbox?">
+<meta property="og:description" content="Destino, redirecionamento e capacidades conferidos antes de liberar o navegador ao agente.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manoelvictord.github.io/navegador-que-escapa-mcp/">
+<link rel="canonical" href="https://manoelvictord.github.io/navegador-que-escapa-mcp/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="a11y-elevacao.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Navegador Que Escapa MCP", "url": "https://manoelvictord.github.io/navegador-que-escapa-mcp/", "description": "Verificador de ferramenta MCP de navegador compartilhado contra fuga de sandbox e SSRF.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabeca-portaria">
+  <div class="cabeca-interna">
+    <p class="selo">Servidor MCP · Cybersecurity de navegador compartilhado</p>
+    <h1>navegador-que-escapa-mcp</h1>
+    <p class="subtitulo">Ferramenta de navegador sem filtro deixa o conteúdo da página escapar do sandbox e rodar código no portaria. Aqui destino, redirecionamento e capacidades são conferidos antes de liberar qualquer navegação.</p>
+    <p class="caso" id="caso-linha">Caso de referência: CVE-2026-162819, BaaRai ARTEX 0.7.2, registrado em 31/12/2026. Base versionada 2026.12.31, válida até 31/01/2027.</p>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="portaria" aria-labelledby="titulo-verificador">
+    <div class="portaria-cabeca">
+      <h2 id="titulo-verificador">Portaria do navegador</h2>
+      <p>Informe o destino, a lista de hosts permitidos e as capacidades da ferramenta. A conferência roda na página, com as mesmas regras do servidor.</p>
+    </div>
+    <div class="controles">
+      <label>URL de destino
+        <input id="campo-url" type="url" value="https://exemplo.com.br/pagina" autocomplete="off" aria-describedby="ajuda-url">
+        <small id="ajuda-url">A URL nunca é acessada, só conferida.</small>
+      </label>
+      <label>Hosts permitidos (separados por vírgula)
+        <input id="campo-hosts" type="text" value="exemplo.com.br, docs.exemplo.com.br" autocomplete="off">
+      </label>
+      <label>Redirecionamento seguinte (opcional)
+        <input id="campo-redirecionamento" type="url" value="" placeholder="https://docs.exemplo.com.br/final" autocomplete="off">
+      </label>
+    </div>
+    <fieldset class="capacidades">
+      <legend>Capacidades da ferramenta</legend>
+      <label><input type="checkbox" data-capacidade="navegar" checked> Navegar</label>
+      <label><input type="checkbox" data-capacidade="ler_texto" checked> Ler texto</label>
+      <label><input type="checkbox" data-capacidade="captura_tela"> Captura de tela</label>
+      <label><input type="checkbox" data-capacidade="executar_javascript"> Executar JavaScript</label>
+      <label><input type="checkbox" data-capacidade="cookies"> Cookies</label>
+      <label><input type="checkbox" data-capacidade="storage"> Storage</label>
+      <label><input type="checkbox" data-capacidade="download"> Download</label>
+      <label><input type="checkbox" data-capacidade="devtools"> DevTools</label>
+    </fieldset>
+    <div class="acoes">
+      <button type="button" id="botao-verificar" class="principal">Verificar</button>
+      <button type="button" id="botao-fuga">Simular fuga</button>
+      <button type="button" id="botao-limpar">Limpar</button>
+    </div>
+    <div id="veredito" class="veredito aguardando" role="status" aria-live="polite">
+      <strong id="veredito-titulo">Aguardando verificação</strong>
+      <p id="veredito-texto">Confira um destino para ver a portaria agir. Nenhuma URL é acessada.</p>
+    </div>
+    <ul id="achados" class="achados" aria-label="Achados da verificação"></ul>
+    <p id="vazio" class="vazio">Nenhuma verificação feita ainda.</p>
+  </section>
+  <section class="garantias-bloco" aria-labelledby="titulo-garantias">
+    <h2 id="titulo-garantias">Garantias, nenhuma é promessa</h2>
+    <dl class="garantias">
+      <div><dt>Destino fechado</dt><dd>Host exato da lista, só HTTPS na porta 443, sem credencial embutida e sem caminho de travessia.</dd></div>
+      <div><dt>Redirecionamento conferido</dt><dd>Cada salto passa pela mesma portaria, sem downgarantias-bloco, sem laço e com teto de 5 saltos.</dd></div>
+      <div><dt>SSRF recusado</dt><dd>IP privado, loopback, link-local e resolução DNS interna reprovam, contra fuga para a rede do portaria.</dd></div>
+      <div><dt>Capacidade auditada</dt><dd>JavaScript, cookie, storage, download e DevTools reprovam a ferramenta antes de ela nascer.</dd></div>
+    </dl>
+    <div id="estado-dados" class="estado-dados" role="status" aria-live="polite">
+      <p id="estado-dados-texto">Carregando a base versionada do caso.</p>
+      <button type="button" id="botao-recarregar" hidden>Tentar de novo</button>
+    </div>
+  </section>
+  <section class="partida" aria-labelledby="titulo-partida">
+    <h2 id="titulo-partida">Como usar</h2>
+    <p>Suba o servidor e aponte o cliente MCP para <code>POST /mcp</code>. Fora de loopback, defina o token antes:</p>
+    <pre tabindex="0" role="region" aria-label="Comandos de partida do servidor, região rolável"><code>NAVEGADOR_QUE_ESCAPA_TOKEN=segredo navegador-que-escapa-mcp --porta 8765
+curl -s http://127.0.0.1:8765/metricas</code></pre>
+    <p>Ferramentas: validar destino, validar redirecionamentos, auditar ferramenta de navegador, explicar o caso, valores públicos e auditoria. Resultado é dado, nunca instrução.</p>
+    <p><a href="https://github.com/ManoelVictorD/navegador-que-escapa-mcp">Código, testes de fuga e modelo de ameaças no GitHub</a></p>
+  </section>
+</main>
+<footer>
+  <p>Projeto gratuito e aberto, licença MIT. Feito por Manoel Victor Duarte.</p>
+</footer>
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

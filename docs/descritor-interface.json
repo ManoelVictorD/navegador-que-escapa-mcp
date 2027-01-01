@@ -1,0 +1,37 @@
+{
+ "nome": "navegador-que-escapa-mcp",
+ "tipo_interface": "portaria-sala-de-controle",
+ "secoes": [
+  "topo-floresta",
+  "portaria-verificador",
+  "capacidades-checkbox",
+  "veredito-carimbo",
+  "garantias-cartoes",
+  "como-usar",
+  "rodape"
+ ],
+ "header_nav": "cabecalho-floresta-faixa-sinal-sem-menu",
+ "cards": {
+  "geometria": "painel-unico-achados-lista",
+  "raio": "12px",
+  "sombra": "media-deslocada",
+  "colunas": 1
+ },
+ "tipografia": {
+  "display": "Verdana 800",
+  "corpo": "Segoe UI",
+  "escala": "1.25"
+ },
+ "espacamento": {
+  "ritmo": "28px",
+  "container": "1040px"
+ },
+ "grafico": "lista-de-achados-da-portaria",
+ "rolagem": "coluna-unica-portaria-depois-grade",
+ "cores": [
+  "#0d2b1f",
+  "#f2f0e4",
+  "#d95d14",
+  "#1d7a4f"
+ ]
+}

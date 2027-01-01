@@ -1,0 +1,2 @@
+include README.md LICENSE CHANGELOG.md
+recursive-include src/navegador_que_escapa_mcp/data *.json

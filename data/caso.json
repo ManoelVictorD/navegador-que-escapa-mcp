@@ -1,0 +1,55 @@
+{
+  "cve": {
+    "id": "CVE-2026-162819",
+    "severidade": 9.3,
+    "produto": "BaaRai ARTEX 0.7.2, ferramentas MCP de navegador compartilhado",
+    "resumo": "Ferramentas MCP de navegador compartilhado sem filtro permitem escapar do sandbox e executar JavaScript no processo do painel. CVE-2026-162831 trata de SSRF no mesmo guarda.",
+    "data_registro": "2026-12-31",
+    "versoes_afetadas": "0.7.2 (versao citada na fonte)",
+    "versao_corrigida": null,
+    "correcao_registrada": "nao publicada na fonte consultada; defesa de referencia: lista de destinos, validacao apos redirecionamento, origem e token, auditoria de capacidades"
+  },
+  "fonte": {
+    "nome": "NVD, CVE-2026-162819 e CVE-2026-162831, registrados em 31/12/2026",
+    "data": "2026-12-31",
+    "tipo": "nvd"
+  },
+  "gerado_em": "2026-12-31",
+  "validade_ate": "2027-01-31",
+  "versao": "2026.12.31",
+  "invariante": "nenhum fato alem do registrado na fonte; versao corrigida nao publicada fica null e declarada",
+  "valores_publicos": {
+    "checklist_navegador": [
+      "Lista de destinos permitidos por host exato, subdominio so se declarado",
+      "Validacao apos cada redirecionamento, sem downgrade e sem laco",
+      "IP nao publico e resolucao DNS interna recusados (SSRF e rebinding)",
+      "Origem em lista fechada e token conferido em tempo constante",
+      "Capacidade de executar JavaScript, ler cookie ou storage reprova a ferramenta",
+      "Sessao compartilhada exige sandbox e isolamento por usuario",
+      "Auditoria por contagens e hash, sem URL, token ou cookie em claro"
+    ],
+    "limites_navegador": {
+      "max_redirecionamentos": 5,
+      "esquemas": [
+        "https"
+      ],
+      "portas": [
+        443
+      ],
+      "corpo_maximo_bytes": 65536,
+      "chamadas_por_minuto": 120,
+      "teto_padrao": 64,
+      "teto_por_cliente_padrao": 8,
+      "ocioso_padrao_segundos": 300,
+      "vida_maxima_padrao_segundos": 3600
+    },
+    "recusas": [
+      "destino fora da lista de permitidos ou com credencial embutida",
+      "redirecionamento para host fora da lista, downgrade ou laco",
+      "IP privado, loopback, link-local ou resolucao interna",
+      "origem fora da lista fechada ou token divergente",
+      "ferramenta com JavaScript, cookie, storage, download ou devtools sem filtro"
+    ],
+    "limite_resposta_bytes": 5242880
+  }
+}
