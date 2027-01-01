@@ -3,7 +3,7 @@
 ## Subir
 
 ```bash
-NAVEGADOR_QUE_ESCAPA_TOKEN=segredo navegador-que-escapa-mcp --porta 8765
+NAVEGADOR_QUE_ESCAPA_TOKEN=<seu-token> navegador-que-escapa-mcp --porta 8765
 curl -s http://127.0.0.1:8765/healthz
 curl -s http://127.0.0.1:8765/metricas
 ```

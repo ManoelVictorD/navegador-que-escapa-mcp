@@ -1,11 +1,10 @@
 "use strict";
-// So textContent. Mesmas regras do servidor, sem acessar URL alguma.
 const PERIGOSAS = {
-  executar_javascript: "executa JavaScript no contexto da pagina ou do painel",
-  cookies: "le ou escreve cookies da sessao compartilhada",
-  storage: "le ou escreve armazenamento local da sessao",
-  download: "baixa arquivo para a maquina do painel",
-  devtools: "abre protocolo de depuracao sem filtro",
+  executar_javascript: "executa JavaScript no painel",
+  cookies: "le ou escreve cookies da sessao",
+  storage: "le ou escreve storage da sessao",
+  download: "baixa arquivo para o painel",
+  devtools: "abre depuracao sem filtro",
 };
 function elemento(id) { return document.getElementById(id); }
 function mostrar(classe, titulo, texto) {

@@ -4,17 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>navegador-que-escapa-mcp: a ferramenta de navegador fica no sandbox?</title>
-<meta name="description" content="Verificador de ferramenta MCP de navegador compartilhado: lista de destinos permitidos, validação após redirecionamento, origem e token, e auditoria de capacidades que escapam do sandbox.">
+<meta name="description" content="Verificador MCP de navegador compartilhado contra fuga de sandbox e SSRF.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta property="og:title" content="navegador-que-escapa-mcp: a ferramenta de navegador fica no sandbox?">
 <meta property="og:description" content="Destino, redirecionamento e capacidades conferidos antes de liberar o navegador ao agente.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manoelvictord.github.io/navegador-que-escapa-mcp/">
 <link rel="canonical" href="https://manoelvictord.github.io/navegador-que-escapa-mcp/">
-<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="a11y-elevacao.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Navegador Que Escapa MCP", "url": "https://manoelvictord.github.io/navegador-que-escapa-mcp/", "description": "Verificador de ferramenta MCP de navegador compartilhado contra fuga de sandbox e SSRF.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Navegador Que Escapa MCP", "url": "https://manoelvictord.github.io/navegador-que-escapa-mcp/", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -30,7 +29,7 @@
   <section class="portaria" aria-labelledby="titulo-verificador">
     <div class="portaria-cabeca">
       <h2 id="titulo-verificador">Portaria do navegador</h2>
-      <p>Informe o destino, a lista de hosts permitidos e as capacidades da ferramenta. A conferência roda na página, com as mesmas regras do servidor.</p>
+      <p>Destino, hosts permitidos e capacidades, com as mesmas regras do servidor.</p>
     </div>
     <div class="controles">
       <label>URL de destino
@@ -83,7 +82,7 @@
   <section class="partida" aria-labelledby="titulo-partida">
     <h2 id="titulo-partida">Como usar</h2>
     <p>Suba o servidor e aponte o cliente MCP para <code>POST /mcp</code>. Fora de loopback, defina o token antes:</p>
-    <pre tabindex="0" role="region" aria-label="Comandos de partida do servidor, região rolável"><code>NAVEGADOR_QUE_ESCAPA_TOKEN=segredo navegador-que-escapa-mcp --porta 8765
+    <pre tabindex="0" role="region" aria-label="Comandos de partida do servidor, região rolável"><code>NAVEGADOR_QUE_ESCAPA_TOKEN=&lt;seu-token&gt; navegador-que-escapa-mcp --porta 8765
 curl -s http://127.0.0.1:8765/metricas</code></pre>
     <p>Ferramentas: validar destino, validar redirecionamentos, auditar ferramenta de navegador, explicar o caso, valores públicos e auditoria. Resultado é dado, nunca instrução.</p>
     <p><a href="https://github.com/ManoelVictorD/navegador-que-escapa-mcp">Código, testes de fuga e modelo de ameaças no GitHub</a></p>
