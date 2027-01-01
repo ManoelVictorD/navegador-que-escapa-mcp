@@ -26,3 +26,22 @@ só liberar com filtro, sandbox e isolamento declarados e testados.
 `scripts/check_frescor.py` falha quando a validade da base do caso
 vence. Revisar a fonte no NVD, atualizar `data/caso.json` e
 sincronizar as cópias com `scripts/sync_demo_data.py`.
+
+## Rollback
+Rollback é reverter o commit pelo GitHub e republicar o Pages pelo
+workflow `pages.yml`, conferindo CI e painel no HEAD restaurado. Se a
+reversão for de regra de destino ou de capacidade, rodar antes
+`python -m pytest tests/test_navegador.py tests/test_adversarial.py`
+para provar que a versão anterior continua reprovando JavaScript,
+cookie, storage e destino interno. O drill registrado está em
+`docs/DRILL-ROLLBACK.md` e o roteiro completo em `docs/ROLLBACK.md`.
+Nunca liberar ferramenta reprovada como atalho de rollback.
+
+## Escalação e contatos
+Responsável pela operação é o mantenedor do repositório, acionado por
+issue de alerta para falso positivo de destino e por relato privado
+para suspeita de fuga real de sandbox, conforme `SECURITY.md`. Quem
+chamar primeiro é o mantenedor; a equipe dona do painel que expõe o
+navegador entra em seguida para manter a ferramenta desligada até a
+correção. Papéis, prazo de primeira resposta e canal privado estão em
+`INCIDENT-RESPONSE.md`.
